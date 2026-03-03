@@ -15,3 +15,8 @@ class AdminInvoice(admin.ModelAdmin):
 admin.site.register(Customer,AdminCustomer),
 admin.site.register(Invoice, AdminInvoice ),
 admin.site.register(Article)
+
+
+admin.site.site_title = ("Systeme de Facturation")
+admin.site.site_header = ("Systeme de Facturation")
+admin.site.index_title = ("Systeme de Facturation")

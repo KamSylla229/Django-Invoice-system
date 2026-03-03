@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+    <script src="https://code.jquery.com/jquery-3.6.3.js"></script>
+
+    <title>Facture</title>
+
+<style>
+
+body {
+    margin: 0;
+    padding: 0;
+    font: 400 .875rem 'Open Sans', sans-serif;
+    background-color: #1A233A;
+    color: #fff;
+}
+
+/* container */
+.invoice-container {
+    padding: 1rem;
+}
+
+/* carte blanche */
+.card {
+    background: #ffffff;
+    border-radius: 5px;
+    border: 0;
+    margin-bottom: 1rem;
+}
+
+/* logo */
+.invoice-logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #000;
+}
+
+/* adresses */
+.invoice-header address {
+    font-size: 0.9rem;
+    color: #000;
+}
+
+/* bloc infos client */
+.invoice-details {
+    margin-top: 1rem;
+    padding: 1rem;
+    line-height: 180%;
+    background-color: #ffffff;
+    color: #000;
+    border-radius: 4px;
+}
+
+/* table blanche */
+.table {
+    background-color: #ffffff;
+    color: #000;
+    font-size: .85rem;
+}
+
+/* bordure tableau */
+.custom-table {
+    border: 1px solid #ddd;
+}
+
+/* entête tableau */
+.custom-table thead {
+    background-color: #f2f2f2;
+}
+
+.custom-table thead th {
+    color: #000;
+}
+
+/* lignes alternées */
+.custom-table tbody tr:nth-of-type(even) {
+    background-color: #fafafa;
+}
+
+.custom-table tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+.custom-table td {
+    border: 1px solid #e0e0e0;
+}
+
+/* footer */
+.invoice-footer {
+    text-align: center;
+    font-size: 0.8rem;
+    margin-top: 10px;
+    color: #000;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="row">
+<div class="col-12">
+
+<div class="card">
+<div class="card-body p-0">
+<div class="invoice-container">
+
+<div class="invoice-header">
+
+<div class="row">
+<div class="col-6">
+<span class="invoice-logo">Kamel Sylla</span>
+</div>
+
+<div class="col-6 text-right">
+<address>
+Kamel Sylla<br>
+Benin, Cotonou<br>
+229
+</address>
+</div>
+</div>
+
+<div class="row">
+<div class="col-9">
+<div class="invoice-details">
+<address>
+{{obj.customer.name}}<br>
+{{obj.customer.address}}, {{obj.customer.city}}, Cameroon
+</address>
+</div>
+</div>
+
+<div class="col-3">
+<div class="invoice-details text-right">
+<div>{{obj.get_invoice_type_display}} - #00{{obj.id}}</div>
+<div>{{obj.invoice_date_time}}</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<div class="invoice-body">
+
+<div class="table-responsive">
+<table class="table custom-table m-0">
+
+<thead>
+<tr>
+<th>Items</th>
+<th>Product ID</th>
+<th>Quantities</th>
+<th>Unit Price</th>
+<th>Subtotal</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for article in articles %}
+<tr>
+<td>{{ article.name }}</td>
+<td>{{ article.id }}</td>
+<td>{{ article.quantity }}</td>
+<td>{{ article.unit_price }}</td>
+<td>{{ article.get_total }}</td>
+</tr>
+{% endfor %}
+
+<tr>
+<td>Comment: {{obj.comments}}</td>
+
+<td colspan="2">
+<p>
+Subtotal<br>
+Shipment & Handling<br>
+Tax
+</p>
+<h5><strong>Total</strong></h5>
+</td>
+
+<td>
+<p>
+{{obj.get_total}} FCFA<br>
+00.00 FCFA<br>
+00.00 FCFA
+</p>
+<h5><strong>{{obj.get_total}} FCFA</strong></h5>
+</td>
+
+<td>
+PAID:
+{% if obj.paid %}
+<strong style="color:green;">YES</strong>
+{% else %}
+<strong style="color:red;">NO</strong>
+{% endif %}
+</td>
+
+</tr>
+
+</tbody>
+</table>
+</div>
+
+</div>
+
+<div class="invoice-footer">
+Thank you for your purchase {{date}}.
+</div>
+
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</div>
+
+</body>
+</html>

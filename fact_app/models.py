@@ -57,6 +57,7 @@ class Invoice(models.Model):
     def get_total(self):
         articles=self.article_set.all()
         total= sum(article.get_total for article in articles)
+        return total 
 
 class Article(models.Model):
     """
@@ -75,3 +76,7 @@ class Article(models.Model):
     @property
     def get_total(self):
         total= self.quantity * self.unit_price
+        return total
+    
+
+

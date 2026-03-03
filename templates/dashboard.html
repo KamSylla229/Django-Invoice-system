@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4 text-center">📊 Tableau de Bord</h2>
+
+    <!-- ================= CARDS STATISTIQUES ================= -->
+
+    <div class="row">
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow border-0 text-white bg-primary">
+                <div class="card-body text-center">
+                    <h6>Total Clients</h6>
+                    <h3>{{ total_customers }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow border-0 text-white bg-dark">
+                <div class="card-body text-center">
+                    <h6>Total Factures</h6>
+                    <h3>{{ total_invoices }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow border-0 text-white bg-success">
+                <div class="card-body text-center">
+                    <h6>Chiffre d'Affaires</h6>
+                    <h3>{{ total_revenue }} FCFA</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-3">
+            <div class="card shadow border-0 text-white bg-warning">
+                <div class="card-body text-center">
+                    <h6>Taux de Paiement</h6>
+                    <h3>{{ payment_rate }} %</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ================= GRAPHIQUE EVOLUTION CA ================= -->
+
+    <div class="card shadow mt-4">
+        <div class="card-body">
+            <h5 class="mb-3">📈 Evolution du Chiffre d'Affaires</h5>
+            <canvas id="revenueChart"></canvas>
+        </div>
+    </div>
+
+
+    <!-- ================= DEUX GRAPHIQUES EN BAS ================= -->
+
+    <div class="row mt-4">
+
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h5>🥧 Factures Payées vs Impayées</h5>
+                    <canvas id="paymentChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h5>📊 Répartition par Type</h5>
+                    <canvas id="typeChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= CHART JS ================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+// ===== Evolution mensuelle =====
+const months = {{ months|safe }};
+const totals = {{ totals|safe }};
+
+new Chart(document.getElementById('revenueChart'), {
+    type: 'line',
+    data: {
+        labels: months,
+        datasets: [{
+            label: 'Chiffre d\'affaires',
+            data: totals,
+            borderColor: '#007bff',
+            backgroundColor: 'rgba(0,123,255,0.2)',
+            borderWidth: 3,
+            tension: 0.3
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: true
+            }
+        }
+    }
+});
+
+
+// ===== Payé vs Impayé =====
+new Chart(document.getElementById('paymentChart'), {
+    type: 'doughnut',
+    data: {
+        labels: ['Payées', 'Impayées'],
+        datasets: [{
+            data: [{{ paid_count }}, {{ unpaid_count }}],
+            backgroundColor: ['#28a745', '#dc3545']
+        }]
+    },
+    options: {
+        responsive: true
+    }
+});
+
+
+// ===== Répartition par type =====
+const typeLabels = {{ type_labels|safe }};
+const typeCounts = {{ type_counts|safe }};
+
+new Chart(document.getElementById('typeChart'), {
+    type: 'bar',
+    data: {
+        labels: typeLabels,
+        datasets: [{
+            label: 'Nombre de factures',
+            data: typeCounts,
+            backgroundColor: '#17a2b8'
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+
+</script>
+
+{% endblock %}
